@@ -15,3 +15,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Background backups
+
+## [0.1.5]
+
+### Added
+
+- Multiple accounts: you can now add multiple accounts to the app!
+
+### Changed
+
+- You no longer need to authenticate with your PDS to add an account to back up.
+- Incremental blob download: backups now only download new blobs since the last backup, instead of downloading all blobs every time.
+
+## [0.1.6]
+
+### Changed
+
+- The backup directory can now be changed in the app settings.
+
+### Fixed
+
+- Fix issue where if no documents directory exists, the app would fail to back up.
