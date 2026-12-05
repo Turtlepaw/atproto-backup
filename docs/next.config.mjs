@@ -1,4 +1,8 @@
 import nextra from "nextra";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // Set up Nextra with its configuration
 const withNextra = nextra({
@@ -11,4 +15,5 @@ export default withNextra({
   images: {
     unoptimized: true, // mandatory, otherwise won't export
   },
+  outputFileTracingRoot: path.join(__dirname, "../../"),
 });

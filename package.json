@@ -3,6 +3,9 @@
   "private": true,
   "version": "0.1.6",
   "type": "module",
+  "workspaces": [
+    "docs"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
@@ -30,11 +33,11 @@
     "@tauri-apps/api": "^2.13.0",
     "@tauri-apps/plugin-autostart": "~2.7.0",
     "@tauri-apps/plugin-deep-link": "~2.6.3",
-    "@tauri-apps/plugin-fs": "~2.7.1",
+    "@tauri-apps/plugin-fs": "~2.8.0",
     "@tauri-apps/plugin-log": "~2.10.2",
     "@tauri-apps/plugin-opener": "~2.7.3",
     "@tauri-apps/plugin-process": "~2.4.0",
-    "@tauri-apps/plugin-shell": "~2.5.0",
+    "@tauri-apps/plugin-shell": "~2.6.0",
     "@tauri-apps/plugin-store": "~2.5.1",
     "@tauri-apps/plugin-updater": "~2.14.1",
     "@tauri-apps/plugin-websocket": "~2.5.1",
