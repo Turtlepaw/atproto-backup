@@ -6,6 +6,9 @@
   "workspaces": [
     "docs"
   ],
+  "resolutions": {
+    "zod": "4.3.6"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
@@ -73,5 +76,5 @@
   "trustedDependencies": [
     "@tailwindcss/oxide"
   ],
-  "packageManager": "yarn@4.18.1"
+  "packageManager": "yarn@4.19.0"
 }
