@@ -25,21 +25,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Generate nightly version
-        id: nightly_version
+      - name: Generate nightly identifier
+        id: nightly_id
         shell: bash
         run: |
-          base_version=$(jq -r '.version' src-tauri/tauri.conf.json)
           short_sha=$(git rev-parse --short HEAD)
-          timestamp=$(date +%Y%m%d%H%M%S)
-          nightly_version="${base_version}-nightly-${timestamp}-${short_sha}"
-          echo "version=$nightly_version" >> $GITHUB_OUTPUT
-          echo "Generated nightly version: $nightly_version"
+          timestamp=$(date +%Y%m%d)
+          nightly_id="nightly-${timestamp}-${short_sha}"
+          echo "id=$nightly_id" >> $GITHUB_OUTPUT
+          echo "Generated nightly identifier: $nightly_id"
 
-      - name: Update version in tauri.conf.json
-        shell: bash
-        run: |
-          jq ".version = \"${{ steps.nightly_version.outputs.version }}\"" src-tauri/tauri.conf.json > tmp.json && mv tmp.json src-tauri/tauri.conf.json
+      # Removed the step that updates tauri.conf.json to prevent MSI versioning errors
 
       - name: install dependencies (ubuntu only)
         if: matrix.platform == 'ubuntu-22.04'
@@ -99,6 +95,8 @@ jobs:
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: nightly-${{ matrix.platform }}-${{ steps.nightly_version.outputs.version }}
+          # The artifact zip will be uniquely named with the nightly identifier
+          name: app-${{ matrix.platform }}-${{ steps.nightly_id.outputs.id }}
           path: |
             src-tauri/target/release/bundle/**/*
+          retention-days: 7
