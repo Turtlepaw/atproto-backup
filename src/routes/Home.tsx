@@ -354,8 +354,6 @@ function StartBackup({ onBackupComplete, accounts: accountData }: { onBackupComp
               });
               await manager.backupAllAccounts();
               await settingsManager.setLastBackupDate(new Date().toISOString());
-              // wait for 10s
-              await new Promise((resolve) => setTimeout(resolve, 50000));
               toast("Backup complete!");
               onBackupComplete();
             } catch (err: any) {
