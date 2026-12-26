@@ -8,14 +8,18 @@ on:
 
 jobs:
   build-nightly:
+    permissions:
+      contents: write
+      id-token: write # Required for generating the OIDC token for attestation
+      attestations: write # Required for uploading the attestation to GitHub
     strategy:
       fail-fast: false
       matrix:
         include:
-          - platform: "macos-latest"
+          - platform: "macos-latest" # for Arm based macs (M1 and above).
             args: "--target aarch64-apple-darwin"
             arch: "aarch64"
-          - platform: "macos-latest"
+          - platform: "macos-latest" # for Intel based macs.
             args: "--target x86_64-apple-darwin"
             arch: "x86_64"
           - platform: "ubuntu-22.04"
@@ -97,9 +101,15 @@ jobs:
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          # Includes the architecture to prevent name collisions between the two macOS jobs
           name: app-${{ matrix.platform }}-${{ matrix.arch }}-${{ steps.nightly_id.outputs.id }}
-          # The ** wildcard catches both the default target/release and target/<triple>/release paths
           path: |
             src-tauri/target/**/release/bundle/**/*
           retention-days: 7
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v1
+        with:
+          # We use *.* to ensure we only attest actual files (installers, updaters, signatures)
+          # and avoid passing directories (like the .app bundle folder) which would cause the action to fail.
+          subject-path: |
+            src-tauri/target/**/release/bundle/**/*.*
