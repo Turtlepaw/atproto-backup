@@ -12,14 +12,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: "macos-latest" # for Arm based macs (M1 and above).
+          - platform: "macos-latest"
             args: "--target aarch64-apple-darwin"
-          - platform: "macos-latest" # for Intel based macs.
+            arch: "aarch64"
+          - platform: "macos-latest"
             args: "--target x86_64-apple-darwin"
+            arch: "x86_64"
           - platform: "ubuntu-22.04"
             args: ""
+            arch: "x86_64"
           - platform: "windows-latest"
             args: ""
+            arch: "x86_64"
 
     runs-on: ${{ matrix.platform }}
     steps:
@@ -34,8 +38,6 @@ jobs:
           nightly_id="nightly-${timestamp}-${short_sha}"
           echo "id=$nightly_id" >> $GITHUB_OUTPUT
           echo "Generated nightly identifier: $nightly_id"
-
-      # Removed the step that updates tauri.conf.json to prevent MSI versioning errors
 
       - name: install dependencies (ubuntu only)
         if: matrix.platform == 'ubuntu-22.04'
@@ -95,8 +97,9 @@ jobs:
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          # The artifact zip will be uniquely named with the nightly identifier
-          name: app-${{ matrix.platform }}-${{ steps.nightly_id.outputs.id }}
+          # Includes the architecture to prevent name collisions between the two macOS jobs
+          name: app-${{ matrix.platform }}-${{ matrix.arch }}-${{ steps.nightly_id.outputs.id }}
+          # The ** wildcard catches both the default target/release and target/<triple>/release paths
           path: |
-            src-tauri/target/release/bundle/**/*
+            src-tauri/target/**/release/bundle/**/*
           retention-days: 7
