@@ -50,6 +50,7 @@ function AppContent() {
   //   useAuth();
   const { accounts, isLoading } = useAccounts();
   const appWindow = getCurrentWindow();
+  const isMacOS = navigator.userAgent.includes("Mac OS X");
 
   const [isLocalStorageReady, setIsLocalStorageReady] = useState(false);
   const [update, setUpdate] = useState<Update | null>(null);
@@ -121,57 +122,59 @@ function AppContent() {
 
   return (
     <>
-      <div className="titlebar hide-scroll" data-tauri-drag-region>
-        <div className="title ml-4 text-sm opacity-90">ATProto Backup</div>
-        <div className="ml-auto flex">
-          <ToolbarButton
-            onClick={() => {
-              appWindow.minimize();
-            }}
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
+      {!isMacOS && (
+        <div className="titlebar hide-scroll" data-tauri-drag-region>
+          <div className="title ml-4 text-sm opacity-90">ATProto Backup</div>
+          <div className="ml-auto flex">
+            <ToolbarButton
+              onClick={() => {
+                appWindow.minimize();
+              }}
             >
-              <path fill="currentColor" d="M19 13H5v-2h14z" />
-            </svg>
-          </ToolbarButton>
-          <ToolbarButton
-            onClick={() => {
-              appWindow.toggleMaximize();
-            }}
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+              >
+                <path fill="currentColor" d="M19 13H5v-2h14z" />
+              </svg>
+            </ToolbarButton>
+            <ToolbarButton
+              onClick={() => {
+                appWindow.toggleMaximize();
+              }}
             >
-              <path fill="currentColor" d="M4 4h16v16H4zm2 4v10h12V8z" />
-            </svg>
-          </ToolbarButton>
-          <ToolbarButton
-            onClick={() => {
-              appWindow.hide();
-            }}
-            destructive
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+              >
+                <path fill="currentColor" d="M4 4h16v16H4zm2 4v10h12V8z" />
+              </svg>
+            </ToolbarButton>
+            <ToolbarButton
+              onClick={() => {
+                appWindow.hide();
+              }}
+              destructive
             >
-              <path
-                fill="currentColor"
-                d="M13.46 12L19 17.54V19h-1.46L12 13.46L6.46 19H5v-1.46L10.54 12L5 6.46V5h1.46L12 10.54L17.54 5H19v1.46z"
-              />
-            </svg>
-          </ToolbarButton>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  fill="currentColor"
+                  d="M13.46 12L19 17.54V19h-1.46L12 13.46L6.46 19H5v-1.46L10.54 12L5 6.46V5h1.46L12 10.54L17.54 5H19v1.46z"
+                />
+              </svg>
+            </ToolbarButton>
+          </div>
         </div>
-      </div>
+      )}
       <div className="flex flex-col h-screen overflow-hidden">
         <main className="flex-1 overflow-y-auto custom-scroll">
           <Dialog

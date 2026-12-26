@@ -73,7 +73,7 @@ export class AutoBackupScheduler {
   private async performBackup(): Promise<void> {
     try {
       const manager = new BackupAgent();
-      await manager.startBackup();
+      await manager.backupAllAccounts();
 
       // Update the last backup date
       await settingsManager.setLastBackupDate(new Date().toISOString());

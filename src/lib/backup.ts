@@ -126,6 +126,7 @@ export class BackupAgent {
     }
 
     const results: Metadata[] = [];
+    const failedAccounts: string[] = [];
     const totalAccounts = accountStrings.length;
 
     for (let i = 0; i < totalAccounts; i++) {
@@ -139,7 +140,14 @@ export class BackupAgent {
         results.push(metadata);
       } catch (error) {
         console.error(`Failed to backup account ${accountId}:`, error);
+        failedAccounts.push(accountId);
       }
+    }
+
+    if (failedAccounts.length > 0) {
+      throw new Error(
+        `Failed to back up ${failedAccounts.length} of ${totalAccounts} accounts: ${failedAccounts.join(", ")}`
+      );
     }
 
     return results;

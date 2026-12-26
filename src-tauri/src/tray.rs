@@ -11,11 +11,13 @@ pub fn create_system_tray(app: &tauri::App) -> Result<TrayIcon, tauri::Error> {
 
     let menu = Menu::with_items(app, &[&quit_i, &show_i, &hide_i, &backup_now_i])?;
 
-    TrayIconBuilder::new()
+    let builder = TrayIconBuilder::new()
         .menu(&menu)
         .show_menu_on_left_click(false)
-        .icon(app.default_window_icon().unwrap().clone())
-        .title("ATBackup")
-        .tooltip("ATBackup")
-        .build(app)
+        .icon(app.default_window_icon().unwrap().clone());
+
+    #[cfg(not(target_os = "macos"))]
+    let builder = builder.title("ATBackup");
+
+    builder.tooltip("ATBackup").build(app)
 }

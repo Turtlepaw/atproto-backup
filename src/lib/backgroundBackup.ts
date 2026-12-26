@@ -76,7 +76,7 @@ export async function handleBackgroundBackup(): Promise<void> {
     console.log("Performing background backup...");
 
     const manager = new BackupAgent();
-    await manager.startBackup();
+    await manager.backupAllAccounts();
 
     // Update the last backup date
     await settingsManager.setLastBackupDate(new Date().toISOString());
