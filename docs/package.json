@@ -16,7 +16,7 @@
     "next": "^15.5.29",
     "nextra": "^4.6.1",
     "nextra-theme-docs": "^4.6.1",
-    "postcss": "^8.5.34",
+    "postcss": "^8.5.35",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "shadcn": "^3.8.5",
